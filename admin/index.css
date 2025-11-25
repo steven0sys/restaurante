@@ -1,0 +1,119 @@
+/* === RESET & FUENTE === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #141414 0%, #1f1f1f 100%);
+  color: #f1f1f1;
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+.row.align-items-md-stretch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1rem;
+}
+
+/* === CAJA DE BIENVENIDA === */
+.h-100.p-5.border.rounded-3 {
+  background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+  color: #f9f9f9;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  padding: 3rem !important;
+  text-align: center;
+  transition: all 0.4s ease;
+  max-width: 550px;
+}
+
+.h-100.p-5.border.rounded-3:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(241, 196, 15, 0.3);
+}
+
+/* === TITULO === */
+.h-100.p-5.border.rounded-3 h2 {
+  color: #f1c40f;
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.h-100.p-5.border.rounded-3 h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #f1c40f;
+  margin: 10px auto 0;
+  border-radius: 3px;
+}
+
+/* === PÁRRAFO === */
+.h-100.p-5.border.rounded-3 p {
+  color: #ccc;
+  margin-bottom: 1.8rem;
+  font-weight: 300;
+}
+
+/* === BOTÓN === */
+.btn-outline-primary {
+  border: 2px solid #f1c40f !important;
+  color: #f1c40f !important;
+  background: transparent;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 10px 24px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  background: #f1c40f !important;
+  color: #111 !important;
+  box-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+  transform: translateY(-2px);
+}
+
+/* === FOOTER (SI EXISTE) === */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #aaa;
+  font-size: 0.9rem;
+  background: #111;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* === EFECTOS DE ENTRADA === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.h-100.p-5.border.rounded-3 {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .h-100.p-5.border.rounded-3 {
+    margin: 1rem;
+    padding: 2rem !important;
+  }
+}

@@ -1,0 +1,238 @@
+/* ===== ESTILOS PARA LA MATRIZ DE MESAS ===== */
+
+/* Contenedor principal de la matriz */
+.mesa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos base para los botones de mesa */
+.mesa-btn {
+  width: 80px;
+  height: 80px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Número de la mesa */
+.mesa-numero {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Estado: Mesa disponible */
+.mesa-btn.disponible {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  border: 2px solid #28a745;
+}
+
+.mesa-btn.disponible:hover {
+  background: linear-gradient(135deg, #218838, #1ea085);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+/* Estado: Mesa seleccionada */
+.mesa-btn.seleccionada {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  border: 2px solid #007bff;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.5);
+}
+
+.mesa-btn.seleccionada:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+}
+
+/* Estado: Mesa no disponible */
+.mesa-btn.no-disponible {
+  background: linear-gradient(135deg, #6c757d, #5a6268);
+  color: white;
+  border: 2px solid #6c757d;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.mesa-btn.no-disponible:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Información de mesa seleccionada */
+.mesa-info {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Leyenda de colores */
+.mesa-leyenda {
+  margin-top: 20px;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.leyenda-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.disponible-color {
+  background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.seleccionada-color {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.no-disponible-color {
+  background: linear-gradient(135deg, #6c757d, #5a6268);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .mesa-grid {
+    max-width: 320px;
+    gap: 10px;
+    padding: 15px;
+  }
+  
+  .mesa-btn {
+    width: 65px;
+    height: 65px;
+    font-size: 14px;
+  }
+  
+  .mesa-numero {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mesa-grid {
+    max-width: 280px;
+    gap: 8px;
+    padding: 10px;
+  }
+  
+  .mesa-btn {
+    width: 55px;
+    height: 55px;
+    font-size: 12px;
+  }
+  
+  .mesa-numero {
+    font-size: 14px;
+  }
+  
+  .leyenda-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+}
+
+/* Efectos adicionales */
+.mesa-btn:active {
+  transform: scale(0.95);
+}
+
+.mesa-btn.disponible:active {
+  transform: scale(0.95) translateY(-2px);
+}
+
+.mesa-btn.seleccionada:active {
+  transform: scale(1.02);
+}
+
+/* Animación de entrada para la matriz */
+.mesa-grid {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilo para el alert de mesa seleccionada */
+#mesa-seleccionada {
+  border-left: 4px solid #007bff;
+  background-color: #e7f3ff;
+  border-color: #b8daff;
+  animation: pulse 0.5s ease-in;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Mejoras visuales adicionales */
+.mesa-btn::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  border-radius: 14px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mesa-btn:hover::before {
+  opacity: 1;
+}
+
+.mesa-btn.no-disponible::before {
+  display: none;
+}
+

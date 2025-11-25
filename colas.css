@@ -1,0 +1,170 @@
+/* Variables CSS para facilitar la personalización */
+:root {
+    --primary-color: #007bff; /* Azul moderno para botones y acentos */
+    --secondary-color: #6c757d; /* Gris para elementos secundarios */
+    --background-color: #f8f9fa; /* Fondo claro y moderno */
+    --text-color: #343a40; /* Texto oscuro para contraste */
+    --accent-color: #28a745; /* Verde para elementos de éxito, como "Entregado" */
+    --border-radius: 8px; /* Bordes redondeados suaves */
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra sutil para profundidad */
+}
+
+/* Reset básico para normalizar el estilo */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif; /* Fuente moderna y legible */
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Estilo para el navbar (mejora de Bootstrap) */
+.navbar {
+    background-color: #343a40; /* Oscuro para un look moderno */
+    padding: 1rem 2rem;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: flex-end; /* Alinea los enlaces a la derecha */
+}
+
+.navbar-nav .nav-item {
+    margin-left: 1rem; /* Espaciado entre items */
+}
+
+.btn {
+    border-radius: var(--border-radius); /* Bordes redondeados */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transición suave */
+}
+
+.btn-outline-light:hover {
+    background-color: var(--primary-color); /* Cambio de color al hover */
+    color: white;
+}
+
+/* Estilo para el contenedor principal */
+.main-container {
+    max-width: 800px; /* Ancho máximo para centrar el contenido */
+    margin: 2rem auto; /* Centrado horizontal con margen */
+    padding: 2rem;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow); /* Sombra para un efecto moderno */
+}
+
+/* Estilo para el box principal */
+.main-box {
+    text-align: center; /* Centra el texto */
+}
+
+.main-box h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    text-transform: uppercase; /* Letras en mayúscula para un look moderno */
+}
+
+/* Estilo para el formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Espaciado entre elementos */
+    margin-bottom: 2rem;
+}
+
+input[type="text"],
+input[type="submit"] {
+    padding: 0.75rem;
+    border: 1px solid #ced4da; /* Borde sutil */
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color 0.3s ease; /* Transición en el borde */
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color); /* Cambio de color al enfocar */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Sombra de enfoque */
+}
+
+input[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #0056b3; /* Variación más oscura al hover */
+}
+
+input[name="dequeue"] {
+    background-color: var(--accent-color); /* Verde para "Entregado" */
+}
+
+input[name="dequeue"]:hover {
+    background-color: #218838; /* Variación más oscura */
+}
+
+/* Estilo para los elementos de la cola */
+.queue-item {
+    display: inline-block; /* Para alinearlos en línea */
+    padding: 0.5rem 1rem;
+    margin: 0.5rem;
+    background-color: var(--secondary-color);
+    color: white;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    transition: transform 0.2s ease; /* Transición para efecto hover */
+}
+
+.queue-item:hover {
+    transform: scale(1.05); /* Efecto de zoom al pasar el mouse */
+}
+
+.queue-first {
+    background-color: var(--accent-color); /* Resalta el primer item */
+    font-size: 1.1rem; /* Un poco más grande para enfatizar */
+}
+
+.queue-others {
+    background-color: var(--primary-color); /* Color para los demás items */
+}
+
+/* Estilo general para texto fuerte */
+strong {
+    color: var(--primary-color);
+}
+
+/* Media queries para responsividad */
+@media (max-width: 768px) {
+    .main-container {
+        margin: 1rem;
+        padding: 1rem;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    input[type="text"],
+    input[type="submit"] {
+        width: 100%; /* Full width en móviles */
+    }
+
+    .navbar-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navbar-nav .nav-item {
+        margin: 0.5rem 0;
+    }
+}

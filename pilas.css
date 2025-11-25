@@ -1,0 +1,175 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+/* Título principal */
+h2 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor principal (opcional, para centrar si lo expandes) */
+.main-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Formulario */
+form {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+input[type="text"] {
+    width: 250px;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-right: 1rem;
+    font-size: 1rem;
+}
+
+input[type="submit"] {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-right: 0.5rem;
+}
+
+input[name="push"] {
+    background-color: #28a745; /* Verde para agregar */
+}
+
+input[name="push"]:hover {
+    background-color: #218838;
+}
+
+input[name="pop"] {
+    background-color: #dc3545; /* Rojo para eliminar */
+}
+
+input[name="pop"]:hover {
+    background-color: #c82333;
+}
+
+input[name="reset_stack"] {
+    background-color: #6c757d; /* Gris para reset */
+}
+
+input[name="reset_stack"]:hover {
+    background-color: #5a6268;
+}
+
+/* Sección de últimas tareas */
+strong {
+    color: #007bff;
+    font-size: 1.1rem;
+    display: block;
+    margin: 1rem 0 0.5rem;
+}
+
+/* Items de la pila */
+.stack-item {
+    display: block; /* Cambiado de inline-block a block para apilar verticalmente */
+    width: 80%; /* Ancho fijo para centrarlos */
+    margin: 0.75rem auto; /* Centrado y separación vertical */
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    font-weight: bold;
+    background-color: #e9ecef;
+    border: 1px solid #dee2e6;
+    text-align: center; /* Centrar el texto dentro de cada item */
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.stack-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+/* Destacar el tope de la pila (primer item mostrado, que es el último agregado) */
+.stack-item:first-child {
+    background-color: #007bff;
+    color: #fff;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+    margin-top: 1rem; /* Espacio extra arriba para el tope */
+}
+
+/* Sección de conteo y última tarea */
+.tareas-info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.tareas-info strong {
+    color: #155724;
+    font-size: 1.2rem;
+    display: inline-block;
+    margin: 0.5rem 0;
+}
+
+/* Si no hay tareas, estilo para "(Ninguno)" */
+.peek-empty {
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        margin-bottom: 1rem;
+        margin-right: 0;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .stack-item {
+        display: block;
+        margin: 0.5rem auto;
+        width: 80%;
+        text-align: center;
+    }
+
+    .tareas-info {
+        padding: 1rem;
+    }
+}
